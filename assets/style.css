@@ -1,3 +1,4 @@
+/* Design tokens and shared document defaults. */
 :root {
   color-scheme: light;
   --forest: #163b2d;
@@ -30,13 +31,6 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-}
-
-body,
-button,
-input,
-textarea {
-  font-family: var(--font-body);
 }
 
 a {
@@ -86,6 +80,7 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
+/* Shared header and primary navigation. */
 .site-header {
   position: sticky;
   z-index: 10;
@@ -169,6 +164,7 @@ textarea:focus-visible {
   display: none;
 }
 
+/* The translucent green layers tint the photo and preserve hero-text contrast. */
 .hero {
   position: relative;
   display: flex;
@@ -362,6 +358,7 @@ h2 {
   line-height: 1.8;
 }
 
+/* Separate gallery page and accessible lightbox. */
 .gallery-page {
   min-height: calc(100vh - 220px);
   background: var(--cream);
@@ -504,6 +501,7 @@ h2 {
   text-align: center;
 }
 
+/* Modal image viewer and navigation controls. */
 .gallery-lightbox {
   width: min(92vw, 1000px);
   max-width: none;
@@ -720,6 +718,7 @@ h2 {
   }
 }
 
+/* Product cards and expandable price lists. */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -745,72 +744,79 @@ h2 {
   height: 174px;
   overflow: hidden;
   place-items: center;
+  background-color: var(--sage);
 }
 
-.product-art::before,
+.product-art-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .product-art::after {
   position: absolute;
-  border: 1px solid rgba(21, 58, 50, 0.13);
-  border-radius: 50%;
+  z-index: 1;
+  inset: 0;
+  background: var(
+    --product-art-overlay,
+    linear-gradient(180deg, rgba(10, 20, 17, 0.08), rgba(10, 20, 17, 0.48))
+  );
   content: "";
-}
-
-.product-art::before {
-  width: 138px;
-  height: 138px;
-}
-
-.product-art::after {
-  width: 107px;
-  height: 107px;
+  pointer-events: none;
 }
 
 .product-card-vapes .product-art {
-  background:
-    linear-gradient(180deg, rgba(10, 20, 17, 0.12), rgba(10, 20, 17, 0.54)),
-    url("../cards/vape.jpeg") center 38% / cover no-repeat;
+  background-color: #e7ece1;
+  --product-art-overlay:
+    linear-gradient(180deg, rgba(10, 20, 17, 0.12), rgba(10, 20, 17, 0.54));
+}
+
+.product-card-vapes .product-art-image {
+  object-position: center 38%;
 }
 
 .product-card-energy .product-art {
-  background:
-    linear-gradient(180deg, rgba(10, 20, 17, 0.06), rgba(10, 20, 17, 0.42)),
-    url("../cards/energy.jpeg") center 56% / cover no-repeat;
+  background-color: #f6e8cd;
+  --product-art-overlay:
+    linear-gradient(180deg, rgba(10, 20, 17, 0.06), rgba(10, 20, 17, 0.42));
+}
+
+.product-card-energy .product-art-image {
+  object-position: center 56%;
 }
 
 .product-card-fizzy .product-art {
-  background:
-    linear-gradient(180deg, rgba(10, 20, 17, 0.04), rgba(10, 20, 17, 0.42)),
-    url("../cards/fizzy.jpeg") center 48% / cover no-repeat;
+  background-color: #dceced;
+  --product-art-overlay:
+    linear-gradient(180deg, rgba(10, 20, 17, 0.04), rgba(10, 20, 17, 0.42));
+}
+
+.product-card-fizzy .product-art-image {
+  object-position: center 48%;
 }
 
 .product-card-snacks .product-art {
-  background:
-    linear-gradient(180deg, rgba(10, 20, 17, 0.04), rgba(10, 20, 17, 0.46)),
-    url("../cards/snacks.jpeg") center 52% / cover no-repeat;
+  background-color: #eee1d4;
+  --product-art-overlay:
+    linear-gradient(180deg, rgba(10, 20, 17, 0.04), rgba(10, 20, 17, 0.46));
+}
+
+.product-card-snacks .product-art-image {
+  object-position: center 52%;
 }
 
 .product-card-alcohol .product-art {
-  background:
-    linear-gradient(180deg, rgba(10, 20, 17, 0.06), rgba(10, 20, 17, 0.48)),
-    url("../cards/alchol.jpeg") center 52% / cover no-repeat;
+  background-color: #e2ebe2;
+  --product-art-overlay:
+    linear-gradient(180deg, rgba(10, 20, 17, 0.06), rgba(10, 20, 17, 0.48));
 }
 
-.product-card-vapes .product-symbol,
-.product-card-energy .product-symbol,
-.product-card-fizzy .product-symbol,
-.product-card-snacks .product-symbol,
-.product-card-alcohol .alcohol-product-icon,
-.product-card-vapes .product-art::before,
-.product-card-vapes .product-art::after,
-.product-card-energy .product-art::before,
-.product-card-energy .product-art::after,
-.product-card-fizzy .product-art::before,
-.product-card-fizzy .product-art::after,
-.product-card-snacks .product-art::before,
-.product-card-snacks .product-art::after,
-.product-card-alcohol .product-art::before,
-.product-card-alcohol .product-art::after {
-  display: none;
+.product-card-alcohol .product-art-image {
+  object-position: center 52%;
 }
 
 .product-card-vapes .art-caption,
@@ -824,6 +830,7 @@ h2 {
   background: rgba(15, 26, 22, 0.68);
   color: #fff;
   font-size: 8px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   backdrop-filter: blur(5px);
 }
@@ -843,26 +850,13 @@ h2 {
   outline-offset: -4px;
 }
 
+.art-caption,
 .alcohol-art-caption {
   position: absolute;
   right: 13px;
   bottom: 11px;
-  z-index: 1;
-  color: rgba(21, 58, 50, 0.55);
-  font-size: 8px;
+  z-index: 2;
   font-weight: 700;
-  letter-spacing: 0.13em;
-}
-
-.alcohol-product-icon {
-  position: relative;
-  z-index: 1;
-  width: 72px;
-  fill: none;
-  stroke: var(--forest);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
 }
 
 .alcohol-card-heading {
@@ -927,43 +921,6 @@ h2 {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.65;
-}
-
-.product-symbol {
-  position: relative;
-  z-index: 1;
-  color: var(--forest);
-  font-family: var(--font-display);
-  font-size: 83px;
-  font-weight: 700;
-  letter-spacing: -0.1em;
-  line-height: 1;
-}
-
-.product-card-energy .product-symbol {
-  color: #be7c26;
-  font-size: 92px;
-}
-
-.product-card-fizzy .product-symbol {
-  color: #367f81;
-  font-size: 106px;
-}
-
-.product-card-snacks .product-symbol {
-  color: #9c6840;
-  font-size: 85px;
-}
-
-.art-caption {
-  position: absolute;
-  right: 13px;
-  bottom: 11px;
-  z-index: 1;
-  color: rgba(21, 58, 50, 0.55);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
 }
 
 .product-info {
@@ -1161,6 +1118,7 @@ h2 {
   }
 }
 
+/* About CastleLocal. */
 .about {
   background: var(--paper);
 }
@@ -1286,6 +1244,7 @@ h2 {
   transform: translateX(4px);
 }
 
+/* Location details and the front-end enquiry form. */
 .contact {
   background:
     radial-gradient(ellipse at 0% 100%, rgba(139, 173, 120, 0.12), transparent 35%),
@@ -1498,6 +1457,7 @@ h2 {
   color: #a55343;
 }
 
+/* Shared footer and viewport-reveal states. */
 .site-footer {
   background: var(--forest-deep);
   color: white;
@@ -1591,6 +1551,7 @@ h2 {
   transform: translateY(0);
 }
 
+/* Tablet and compact desktop layouts. */
 @media (max-width: 900px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1617,6 +1578,7 @@ h2 {
   }
 }
 
+/* Mobile navigation and single-column spacing adjustments. */
 @media (max-width: 640px) {
   html {
     scroll-padding-top: 4.5rem;
@@ -1854,33 +1816,8 @@ h2 {
     height: 135px;
   }
 
-  .product-art::before {
-    width: 108px;
-    height: 108px;
-  }
-
-  .product-art::after {
-    width: 83px;
-    height: 83px;
-  }
-
-  .product-symbol {
-    font-size: 68px;
-  }
-
-  .product-card-energy .product-symbol {
-    font-size: 73px;
-  }
-
-  .product-card-fizzy .product-symbol {
-    font-size: 87px;
-  }
-
-  .product-card-snacks .product-symbol {
-    font-size: 70px;
-  }
-
-  .art-caption {
+  .art-caption,
+  .alcohol-art-caption {
     right: 8px;
     bottom: 8px;
     font-size: 6px;
@@ -1980,6 +1917,7 @@ h2 {
   }
 }
 
+/* Respect users who ask the browser to reduce animation. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

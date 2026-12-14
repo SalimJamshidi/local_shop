@@ -9,11 +9,13 @@
     />
     <meta name="theme-color" content="#163b2d" />
     <title>CastleLocal | Convenience Store in Hinckley, Leicestershire</title>
+    <!-- Keep structured business details aligned with the visible contact information. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ConvenienceStore",
         "name": "CastleLocal",
+        "url": "https://salimjamshidi.github.io/local_shop/",
         "telephone": "+447415457875",
         "address": {
           "@type": "PostalAddress",
@@ -25,10 +27,11 @@
         }
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <!-- Shared fonts, stylesheet, and deferred page interactions. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/style.css" />
@@ -38,6 +41,7 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
+    <!-- Shared site header and responsive primary navigation. -->
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#home" aria-label="CastleLocal home">
@@ -73,6 +77,7 @@
     </header>
 
     <main id="main-content">
+      <!-- Welcome message and primary contact action. -->
       <section class="hero" id="home" aria-labelledby="hero-heading">
         <div class="hero-decoration hero-decoration-one" aria-hidden="true"></div>
         <div class="hero-decoration hero-decoration-two" aria-hidden="true"></div>
@@ -94,6 +99,7 @@
         <div class="hero-side-note" aria-hidden="true">HERE FOR YOUR EVERYDAY</div>
       </section>
 
+      <!-- Product categories and expandable price information. -->
       <section class="products section-space" id="products" aria-labelledby="products-heading">
         <div class="container">
           <div class="section-heading">
@@ -110,7 +116,13 @@
           <div class="product-grid">
             <article class="product-card product-card-vapes">
               <div class="product-art" aria-hidden="true">
-                <span class="product-symbol">V</span>
+                <img
+                  class="product-art-image"
+                  src="cards/vape.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span class="art-caption">AGE RESTRICTED</span>
               </div>
               <div class="product-info">
@@ -178,10 +190,13 @@
               >
                 <span class="product-art" aria-hidden="true">
                   <span class="alcohol-art-caption">AGE RESTRICTED</span>
-                  <svg class="alcohol-product-icon" viewBox="0 0 64 64" focusable="false">
-                    <path d="M22 10h20l-2.5 20a8 8 0 0 1-8 7h-1a8 8 0 0 1-8-7L20 10Z" />
-                    <path d="M24 22h16M31.5 37v11m-8 6h16m-8-6v6" />
-                  </svg>
+                  <img
+                    class="product-art-image"
+                    src="cards/alchol.jpeg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </span>
                 <span class="product-info">
                   <span class="product-number">02 / 05</span>
@@ -205,7 +220,13 @@
 
             <article class="product-card product-card-energy">
               <div class="product-art" aria-hidden="true">
-                <span class="product-symbol">↯</span>
+                <img
+                  class="product-art-image"
+                  src="cards/energy.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span class="art-caption">READY WHEN YOU ARE</span>
               </div>
               <div class="product-info">
@@ -266,7 +287,13 @@
 
             <article class="product-card product-card-fizzy">
               <div class="product-art" aria-hidden="true">
-                <span class="product-symbol">°</span>
+                <img
+                  class="product-art-image"
+                  src="cards/fizzy.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span class="art-caption">A LITTLE FIZZ</span>
               </div>
               <div class="product-info">
@@ -321,7 +348,13 @@
 
             <article class="product-card product-card-snacks">
               <div class="product-art" aria-hidden="true">
-                <span class="product-symbol">+</span>
+                <img
+                  class="product-art-image"
+                  src="cards/snacks.jpeg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span class="art-caption">TREAT YOURSELF</span>
               </div>
               <div class="product-info">
@@ -330,7 +363,6 @@
                 <p>Little bites and tasty treats for your break, your journey or just because.</p>
               </div>
             </article>
-
           </div>
 
           <p class="age-notice">
@@ -340,6 +372,7 @@
         </div>
       </section>
 
+      <!-- About CastleLocal and its local role. -->
       <section class="about section-space" id="about" aria-labelledby="about-heading">
         <div class="container about-layout">
           <div class="about-visual" aria-hidden="true">
@@ -372,6 +405,7 @@
         </div>
       </section>
 
+      <!-- Shop location, contact links, and front-end-only enquiry form. -->
       <section class="contact section-space" id="contact" aria-labelledby="contact-heading">
         <div class="container contact-layout">
           <div class="contact-copy">
@@ -478,6 +512,7 @@
       </section>
     </main>
 
+    <!-- Address, telephone, and useful site links. -->
     <footer class="site-footer">
       <div class="container footer-main">
         <div class="footer-brand">

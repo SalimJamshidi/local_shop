@@ -1,3 +1,4 @@
+// Keep the mobile menu's visual state and accessible button label in sync.
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNavigation = document.querySelector("#primary-navigation");
 const enquiryForm = document.querySelector("#enquiry-form");
@@ -36,6 +37,7 @@ if (menuToggle instanceof HTMLButtonElement && primaryNavigation instanceof HTML
   });
 }
 
+// Validate enquiries locally; this form does not transmit or store submissions.
 if (enquiryForm instanceof HTMLFormElement) {
   const formStatus = document.querySelector("#form-status");
   const fields = [
@@ -78,6 +80,16 @@ if (enquiryForm instanceof HTMLFormElement) {
     return "";
   };
 
+  // Remove both the visual error and the associated accessibility state.
+  const clearFieldError = (field) => {
+    const input = field.element;
+
+    document.getElementById(`${input.id}-error`)?.remove();
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+    input.closest(".form-field")?.classList.remove("has-error");
+  };
+
   const updateFieldError = (field) => {
     const input = field.element;
     const error = getFieldError(field);
@@ -100,10 +112,7 @@ if (enquiryForm instanceof HTMLFormElement) {
       return false;
     }
 
-    errorMessage?.remove();
-    input.removeAttribute("aria-invalid");
-    input.removeAttribute("aria-describedby");
-    input.closest(".form-field")?.classList.remove("has-error");
+    clearFieldError(field);
     return true;
   };
 
@@ -137,7 +146,7 @@ if (enquiryForm instanceof HTMLFormElement) {
 
     enquiryForm.reset();
     for (const field of requiredFields) {
-      updateFieldError(field);
+      clearFieldError(field);
     }
     if (formStatus instanceof HTMLElement) {
       formStatus.classList.add("is-success");
@@ -147,10 +156,12 @@ if (enquiryForm instanceof HTMLFormElement) {
   });
 }
 
+// Keep the copyright year current on both pages.
 if (currentYear instanceof HTMLElement) {
   currentYear.textContent = String(new Date().getFullYear());
 }
 
+// Expand the alcohol age notice and expose its state to assistive technology.
 if (
   alcoholCard instanceof HTMLElement &&
   alcoholCardToggle instanceof HTMLButtonElement &&
@@ -166,6 +177,7 @@ if (
   });
 }
 
+// Provide an accessible modal gallery with keyboard and button navigation.
 const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
 const galleryDialog = document.querySelector("#gallery-lightbox");
 const galleryLightboxTitle = document.querySelector("#gallery-lightbox-title");
@@ -273,9 +285,8 @@ if (
   });
 }
 
-const revealSections = document.querySelectorAll(
-  "main > section:not(.contact), main > .contact",
-);
+// Reveal page sections as they enter the viewport, unless motion is reduced.
+const revealSections = document.querySelectorAll("main > section");
 const prefersReducedMotion =
   typeof window.matchMedia === "function" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
