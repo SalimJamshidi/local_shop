@@ -241,12 +241,12 @@ textarea:focus-visible {
   background:
     radial-gradient(
       ellipse 34% 46% at 72% 34%,
-      rgba(157, 190, 239, 0.15),
+      rgba(157, 190, 239, 0.2),
       transparent 72%
     ),
     radial-gradient(
       ellipse 40% 42% at 94% 82%,
-      rgba(106, 148, 217, 0.1),
+      rgba(106, 148, 217, 0.14),
       transparent 76%
     );
   content: "";
@@ -341,7 +341,7 @@ textarea:focus-visible {
 
 .hero-copy {
   position: relative;
-  top: 20px;
+  top: 56px;
   max-width: 480px;
   margin: 25px 0 28px;
   color: var(--muted);
@@ -351,7 +351,7 @@ textarea:focus-visible {
 
 .hero .button {
   position: relative;
-  top: 20px;
+  top: 56px;
   margin-top: 8px;
 }
 
@@ -397,7 +397,7 @@ textarea:focus-visible {
 
 .hero-note {
   position: relative;
-  top: 20px;
+  top: 56px;
   margin: 18px 0 0;
   color: rgba(245, 247, 255, 0.78);
   font-size: 12px;
@@ -1826,7 +1826,7 @@ h2 {
   .hero-copy,
   .hero .button,
   .hero-note {
-    top: clamp(24px, 8vw, 36px);
+    top: clamp(60px, 17vw, 72px);
   }
 
   .hero-decoration-one {
