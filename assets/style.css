@@ -226,11 +226,11 @@ textarea:focus-visible {
     radial-gradient(ellipse at 78% 46%, rgba(106, 148, 217, 0.12), transparent 36%),
     linear-gradient(
       90deg,
-      rgba(7, 15, 29, 0.88) 0%,
-      rgba(10, 20, 36, 0.76) 48%,
-      rgba(10, 20, 36, 0.64) 100%
+      rgba(7, 15, 29, 0.78) 0%,
+      rgba(10, 20, 36, 0.62) 48%,
+      rgba(10, 20, 36, 0.5) 100%
     ),
-    url("images/backk.jpeg") center 48% / cover no-repeat;
+    url("images/backkk.jpeg") right center / contain no-repeat;
   color: var(--ink);
 }
 
@@ -263,7 +263,7 @@ textarea:focus-visible {
   bottom: -64%;
   width: 68%;
   aspect-ratio: 1;
-  border: 1px solid rgba(106, 148, 217, 0.32);
+  border-color: transparent;
   border-radius: 50%;
   content: "";
 }
@@ -272,6 +272,38 @@ textarea:focus-visible {
   position: relative;
   z-index: 1;
   padding-block: 86px;
+  transform: translateY(-16px);
+}
+
+.hero-content > .eyebrow,
+.hero-content > h1,
+.hero-content > .hero-copy,
+.hero-content > .hero-note {
+  transition: color 220ms ease, transform 220ms ease, text-shadow 220ms ease;
+}
+
+.hero-content > .eyebrow:hover,
+.hero-content > .eyebrow:active,
+.hero-content:focus-within > .eyebrow {
+  transform: translateY(-2px);
+  color: var(--accent-hover);
+}
+
+.hero-content > h1:hover,
+.hero-content > h1:active,
+.hero-content:focus-within > h1 {
+  transform: translateY(-2px);
+  text-shadow: 0 12px 28px rgba(106, 148, 217, 0.22);
+}
+
+.hero-content > .hero-copy:hover,
+.hero-content > .hero-copy:active,
+.hero-content:focus-within > .hero-copy,
+.hero-content > .hero-note:hover,
+.hero-content > .hero-note:active,
+.hero-content:focus-within > .hero-note {
+  transform: translateY(-2px);
+  color: var(--ink);
 }
 
 .eyebrow {
@@ -308,11 +340,19 @@ textarea:focus-visible {
 }
 
 .hero-copy {
+  position: relative;
+  top: 20px;
   max-width: 480px;
   margin: 25px 0 28px;
   color: var(--muted);
   font-size: 17px;
   line-height: 1.75;
+}
+
+.hero .button {
+  position: relative;
+  top: 20px;
+  margin-top: 8px;
 }
 
 .button {
@@ -356,6 +396,8 @@ textarea:focus-visible {
 }
 
 .hero-note {
+  position: relative;
+  top: 20px;
   margin: 18px 0 0;
   color: rgba(245, 247, 255, 0.78);
   font-size: 12px;
@@ -365,7 +407,7 @@ textarea:focus-visible {
 .hero-decoration {
   position: absolute;
   z-index: 0;
-  border: 1px solid rgba(106, 148, 217, 0.3);
+  border-color: transparent;
   border-radius: 50%;
 }
 
@@ -381,7 +423,7 @@ textarea:focus-visible {
   right: 16%;
   width: 160px;
   height: 160px;
-  background: rgba(106, 148, 217, 0.1);
+  background: transparent;
 }
 
 .hero-side-note {
@@ -1761,11 +1803,11 @@ h2 {
       radial-gradient(ellipse at 78% 46%, rgba(106, 148, 217, 0.12), transparent 36%),
       linear-gradient(
         90deg,
-        rgba(7, 15, 29, 0.9) 0%,
-        rgba(10, 20, 36, 0.82) 52%,
-        rgba(10, 20, 36, 0.72) 100%
+        rgba(7, 15, 29, 0.84) 0%,
+        rgba(10, 20, 36, 0.7) 52%,
+        rgba(10, 20, 36, 0.58) 100%
       ),
-      url("images/backk.jpeg") center 48% / cover no-repeat;
+      url("images/backkk.jpeg") center / contain no-repeat;
   }
 
   .hero-content {
@@ -1779,6 +1821,12 @@ h2 {
   .hero-copy {
     max-width: 400px;
     font-size: 15px;
+  }
+
+  .hero-copy,
+  .hero .button,
+  .hero-note {
+    top: clamp(24px, 8vw, 36px);
   }
 
   .hero-decoration-one {
