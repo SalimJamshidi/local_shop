@@ -7,6 +7,19 @@ const alcoholCard = document.querySelector("#alcohol-card");
 const alcoholCardToggle = document.querySelector("#alcohol-card-toggle");
 const alcoholInfoPanel = document.querySelector("#alcohol-info-panel");
 
+// Add brief click feedback to the brand and navigation links.
+for (const brandLink of document.querySelectorAll(".brand, .primary-navigation a")) {
+  let activationTimer = 0;
+
+  brandLink.addEventListener("click", () => {
+    brandLink.classList.add("is-activated");
+    window.clearTimeout(activationTimer);
+    activationTimer = window.setTimeout(() => {
+      brandLink.classList.remove("is-activated");
+    }, 360);
+  });
+}
+
 if (menuToggle instanceof HTMLButtonElement && primaryNavigation instanceof HTMLElement) {
   const closeMenu = () => {
     menuToggle.setAttribute("aria-expanded", "false");
@@ -308,4 +321,53 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
     section.classList.add("reveal-section");
     sectionObserver.observe(section);
   }
+}
+
+// Let the hero's ambient light follow a fine pointer; CSS keeps a static glow without JavaScript.
+const heroSection = document.querySelector(".hero");
+
+if (
+  heroSection instanceof HTMLElement &&
+  !prefersReducedMotion &&
+  typeof window.requestAnimationFrame === "function" &&
+  typeof window.cancelAnimationFrame === "function"
+) {
+  let pendingGlowFrame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  heroSection.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") {
+      return;
+    }
+
+    const bounds = heroSection.getBoundingClientRect();
+
+    if (bounds.width === 0 || bounds.height === 0) {
+      return;
+    }
+
+    pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 24;
+    pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 16;
+
+    if (pendingGlowFrame !== 0) {
+      return;
+    }
+
+    pendingGlowFrame = window.requestAnimationFrame(() => {
+      heroSection.style.setProperty("--hero-glow-x", `${pointerX.toFixed(1)}px`);
+      heroSection.style.setProperty("--hero-glow-y", `${pointerY.toFixed(1)}px`);
+      pendingGlowFrame = 0;
+    });
+  });
+
+  heroSection.addEventListener("pointerleave", () => {
+    if (pendingGlowFrame !== 0) {
+      window.cancelAnimationFrame(pendingGlowFrame);
+      pendingGlowFrame = 0;
+    }
+
+    heroSection.style.removeProperty("--hero-glow-x");
+    heroSection.style.removeProperty("--hero-glow-y");
+  });
 }
