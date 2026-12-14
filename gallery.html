@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Take a look around CastleLocal, your friendly local convenience store in Hinckley."
+    />
+    <meta name="theme-color" content="#163b2d" />
+    <title>Inside CastleLocal | CastleLocal Hinckley</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html#home" aria-label="CastleLocal home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M8 32V15l5 3v-7l7 4 7-4v7l5-3v17H8Z" />
+              <path d="M16 32v-8h8v8M17 18h.01M23 18h.01" />
+            </svg>
+          </span>
+          <span>Castle<span class="brand-accent">Local</span></span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#products">Products</a>
+          <a href="gallery.html" aria-current="page">Gallery</a>
+          <a href="index.html#about">About Us</a>
+          <a class="nav-contact" href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="gallery-page section-space" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="gallery-page-intro">
+            <p class="eyebrow eyebrow-dark">A little look around</p>
+            <h1 id="gallery-heading">Inside CastleLocal</h1>
+            <p>Take a look around your local convenience store.</p>
+          </div>
+
+          <div class="gallery-grid">
+            <button
+              class="gallery-item"
+              type="button"
+              data-gallery-title="Store aisles"
+              aria-label="Open enlarged photo: Store aisles"
+            >
+              <span class="gallery-media">
+                <img
+                  class="gallery-photo"
+                  src="assets/images/WhatsApp%20Image%202026-11-26%20at%2014.53.18.jpeg"
+                  alt="A view down the aisles and shelves inside CastleLocal."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-item-caption">
+                <span class="gallery-item-number">01</span>
+                <span class="gallery-item-title">Store aisles</span>
+                <span class="gallery-item-hint">Inside CastleLocal</span>
+              </span>
+            </button>
+
+            <button
+              class="gallery-item"
+              type="button"
+              data-gallery-title="Chilled drinks"
+              aria-label="Open enlarged photo: Chilled drinks"
+            >
+              <span class="gallery-media">
+                <img
+                  class="gallery-photo"
+                  src="assets/images/WhatsApp%20Image%202026-11-26%20at%2014.53.17%20(1).jpeg"
+                  alt="Refrigerated drinks and beverage shelves inside CastleLocal."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="gallery-item-caption">
+                <span class="gallery-item-number">02</span>
+                <span class="gallery-item-title">Chilled drinks</span>
+                <span class="gallery-item-hint">Drinks selection</span>
+              </span>
+            </button>
+
+            <button
+              class="gallery-item"
+              type="button"
+              data-gallery-title="Vapes and confectionery"
+              aria-label="Open enlarged photo: Age-restricted vape display and confectionery, 18 plus"
+            >
+              <span class="gallery-media">
+                <img
+                  class="gallery-photo"
+                  src="assets/images/WhatsApp%20Image%202026-11-26%20at%2014.53.15.jpeg"
+                  alt="Vape products displayed above confectionery at CastleLocal. Vape products are age restricted and for adults 18+ only."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gallery-age-tag" aria-hidden="true">18+ only</span>
+              </span>
+              <span class="gallery-item-caption">
+                <span class="gallery-item-number">03</span>
+                <span class="gallery-item-title">Vapes and confectionery</span>
+                <span class="gallery-item-hint">Adults 18+ only</span>
+              </span>
+            </button>
+
+            <button
+              class="gallery-item"
+              type="button"
+              data-gallery-title="Alcohol selection"
+              aria-label="Open enlarged photo: Alcohol selection, adults 18 plus"
+            >
+              <span class="gallery-media">
+                <img
+                  class="gallery-photo"
+                  src="assets/images/alcohol.jpeg"
+                  alt="Bottles of alcohol displayed on CastleLocal shelves. Alcohol products are for adults aged 18+ only."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gallery-age-tag" aria-hidden="true">18+ only</span>
+              </span>
+              <span class="gallery-item-caption">
+                <span class="gallery-item-number">04</span>
+                <span class="gallery-item-title">Alcohol selection</span>
+                <span class="gallery-item-hint">Adults 18+ only</span>
+              </span>
+            </button>
+
+            <button
+              class="gallery-item"
+              type="button"
+              data-gallery-title="Bottled spirits"
+              aria-label="Open enlarged photo: Bottled spirits, adults 18 plus"
+            >
+              <span class="gallery-media">
+                <img
+                  class="gallery-photo"
+                  src="assets/images/WhatsApp%20Image%202026-11-26%20at%2014.53.16.jpeg"
+                  alt="Bottled spirits displayed on shelves at CastleLocal. Alcohol products are for adults aged 18+ only."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gallery-age-tag" aria-hidden="true">18+ only</span>
+              </span>
+              <span class="gallery-item-caption">
+                <span class="gallery-item-number">05</span>
+                <span class="gallery-item-title">Bottled spirits</span>
+                <span class="gallery-item-hint">Adults 18+ only</span>
+              </span>
+            </button>
+
+            <button
+              class="gallery-item"
+              type="button"
+              data-gallery-title="Nicotine pouch display"
+              aria-label="Open enlarged photo: Age-restricted nicotine pouch display, adults 18 plus"
+            >
+              <span class="gallery-media">
+                <img
+                  class="gallery-photo"
+                  src="assets/images/WhatsApp%20Image%202026-11-26%20at%2014.53.18%20(1).jpeg"
+                  alt="Nicotine pouch products displayed in a cabinet at CastleLocal. Nicotine products are age restricted and for adults 18+ only."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gallery-age-tag" aria-hidden="true">18+ only</span>
+              </span>
+              <span class="gallery-item-caption">
+                <span class="gallery-item-number">06</span>
+                <span class="gallery-item-title">Nicotine pouch display</span>
+                <span class="gallery-item-hint">Adults 18+ only</span>
+              </span>
+            </button>
+          </div>
+          <p class="gallery-age-note">
+            Age-restricted products shown are for adults aged 18+ only. Valid age verification may be required.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      class="gallery-lightbox"
+      id="gallery-lightbox"
+      aria-labelledby="gallery-lightbox-title"
+    >
+      <div class="gallery-lightbox-frame">
+        <button
+          class="gallery-lightbox-close"
+          id="gallery-lightbox-close"
+          type="button"
+          aria-label="Close gallery preview"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <p class="gallery-lightbox-kicker">CastleLocal gallery</p>
+        <h2 id="gallery-lightbox-title">Store photo</h2>
+        <div class="gallery-lightbox-stage">
+          <button
+            class="gallery-lightbox-arrow gallery-lightbox-previous"
+            id="gallery-lightbox-previous"
+            type="button"
+            aria-label="Previous gallery photo"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m15 5-7 7 7 7" />
+            </svg>
+          </button>
+          <div class="gallery-lightbox-art" id="gallery-lightbox-art" aria-hidden="true"></div>
+          <button
+            class="gallery-lightbox-arrow gallery-lightbox-next"
+            id="gallery-lightbox-next"
+            type="button"
+            aria-label="Next gallery photo"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <p class="gallery-lightbox-note">Some images show age-restricted products for adults aged 18+ only.</p>
+        <p class="gallery-lightbox-count" id="gallery-lightbox-count"></p>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="index.html#home" aria-label="CastleLocal home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" focusable="false">
+                <path d="M8 32V15l5 3v-7l7 4 7-4v7l5-3v17H8Z" />
+                <path d="M16 32v-8h8v8M17 18h.01M23 18h.01" />
+              </svg>
+            </span>
+            <span>Castle<span class="brand-accent">Local</span></span>
+          </a>
+          <p>Your friendly local, here for the everyday.</p>
+        </div>
+        <div class="footer-contact">
+          <p class="footer-contact-label">Visit CastleLocal</p>
+          <address>
+            73 Castle Street<br />
+            Hinckley, Leicestershire<br />
+            LE10 1DA
+          </address>
+          <a href="tel:+447415457875">07415 457875</a>
+        </div>
+        <nav class="footer-navigation" aria-label="Footer navigation">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#products">Products</a>
+          <a href="gallery.html" aria-current="page">Gallery</a>
+          <a href="index.html#about">About Us</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> CastleLocal. All rights reserved.</p>
+        <p class="footer-age">Age-restricted products are for adults aged 18+ only.</p>
+      </div>
+    </footer>
+  </body>
+</html>
